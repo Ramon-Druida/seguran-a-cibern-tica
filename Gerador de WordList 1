@@ -1,0 +1,93 @@
+### OBJETIVO: ANALISE DE VULNERABILIDADE DE SEGURANÇA DA INFORMAÇÃO ###
+
+menu = "";
+menu1 = "";
+menu2 = "";
+
+lista = [];
+nova1 = [];
+nova2 = [];
+qtdElementos = 0;
+
+controle = 0;
+select1 = 0;
+select2 = 0;
+
+print("_____________________________________________________________");
+print("Digite as palavras a serem inseridas e $$ para finalizar! ");
+print("-------------------------------------------------------------");
+
+menu = input("IN:: ");
+
+#----------#-----------#---------------#--------------#------------------#
+
+while menu != '$$':
+
+menu = input("IN:: ");
+
+if(menu == "$$"):
+break;
+else:
+lista.append(menu);
+
+#----------#-----------#---------------#--------------#------------------#
+
+#print(lista);
+
+while menu1 != 'fim':
+
+auxi = lista[controle] + lista[select1] ;
+nova1.append(auxi);
+
+select1 +=1;
+
+if(select1 == len(lista)):
+select1 = 0;
+controle +=1;
+if(controle == len(lista)):
+controle = 0;
+menu1 = 'fim';
+#----------#-----------#---------------#--------------#------------------#
+
+controle = 0;
+select1 = 0;
+select2 = 0;
+auxi = "";
+
+while menu2 != 'fim':
+
+auxi = lista[select1] + lista[select2] + lista[controle];
+
+nova2.append(auxi);
+
+select1 +=1;
+
+if(select1 == len(lista)):
+select1 = 0;
+select2 += 1;
+
+if select2 ==len(lista):
+controle +=1;
+select2 = 0;
+
+if(controle == len(lista)):
+controle = 0;
+menu2 = 'fim';
+
+#----------#-----------#---------------#--------------#------------------#
+
+for sl1 in nova1:
+
+with open("arquivo.txt", "a") as arquivo:
+
+mod = "\n" + sl1;
+arquivo.write(mod);
+
+for sl2 in nova2:
+
+with open("arquivo.txt", "a") as arquivo:
+
+mod = "\n" + sl2;
+arquivo.write(mod);
+
+--
