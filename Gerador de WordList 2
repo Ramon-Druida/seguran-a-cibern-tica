@@ -1,0 +1,49 @@
+# codigo para gerar wordlist
+
+import itertools
+import os
+
+def gerar_combinacoes(palavras, min_comb, max_comb):
+"""Gera todas as combinações possíveis entre palavras."""
+combinacoes = []
+for i in range(min_comb, max_comb + 1):
+for c in itertools.product(palavras, repeat=i):
+combinacoes.append("".join(c))
+return combinacoes
+
+def salvar_em_arquivo(nome_arquivo, combinacoes):
+"""Salva as combinações em um arquivo .txt e retorna sucesso ou erro."""
+try:
+with open(nome_arquivo, "w", encoding="utf-8") as f:
+for linha in combinacoes:
+f.write(linha + "\n")
+if os.path.exists(nome_arquivo) and os.path.getsize(nome_arquivo) > 0:
+print(f"✅ Wordlist salva com sucesso em '{nome_arquivo}'!")
+else:
+raise Exception("Arquivo criado, mas está vazio.")
+except Exception as e:
+print(f"❌ Erro ao salvar o arquivo: {e}")
+
+def main():
+entrada = input("Digite as palavras separadas por vírgula: ")
+palavras = [p.strip() for p in entrada.split(",") if p.strip()]
+
+if not palavras:
+print("❌ Nenhuma palavra válida foi fornecida.")
+return
+
+try:
+min_comb = int(input("Tamanho mínimo da combinação: "))
+max_comb = int(input("Tamanho máximo da combinação: "))
+if min_comb > max_comb or min_comb < 1:
+raise ValueError("Intervalo de combinação inválido.")
+except ValueError as ve:
+print(f"❌ Erro de entrada: {ve}")
+return
+
+nome_arquivo = "wordlist.txt"
+combinacoes = gerar_combinacoes(palavras, min_comb, max_comb)
+salvar_em_arquivo(nome_arquivo, combinacoes)
+
+if __name__ == "__main__":
+main()
